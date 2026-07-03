@@ -1,0 +1,103 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# kubernetes/deployment.yaml
+# ABC Technologies Website — Kubernetes Deployment
+# 3 replicas | Rolling update | Liveness & Readiness probes | Resource limits
+# ─────────────────────────────────────────────────────────────────────────────
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: abc-technologies
+  namespace: default
+  labels:
+    app: abc-technologies
+    version: "1.0"
+    component: frontend
+    managed-by: kubectl
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    description: "ABC Technologies corporate website deployment"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: abc-technologies
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0        # Zero-downtime deployments
+  template:
+    metadata:
+      labels:
+        app: abc-technologies
+        version: "1.0"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port:   "80"
+        prometheus.io/path:   "/nginx_status"
+    spec:
+      # ── Security Context ─────────────────────────────────────────────
+      securityContext:
+        runAsNonRoot: false
+        fsGroup: 101
+      # ── Containers ───────────────────────────────────────────────────
+      containers:
+        - name: abc-website
+          image: abc-technologies:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          # ── Resource Limits ────────────────────────────────────────
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu:    "50m"
+            limits:
+              memory: "128Mi"
+              cpu:    "200m"
+          # ── Liveness Probe (restart if unhealthy) ──────────────────
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds:       30
+            timeoutSeconds:       5
+            failureThreshold:     3
+            successThreshold:     1
+          # ── Readiness Probe (only send traffic when ready) ─────────
+          readinessProbe:
+            httpGet:
+              path: /index.html
+              port: 80
+            initialDelaySeconds:  5
+            periodSeconds:       10
+            timeoutSeconds:       3
+            failureThreshold:     3
+            successThreshold:     1
+          # ── Volume Mounts ──────────────────────────────────────────
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: nginx.conf
+              readOnly: true
+      # ── Volumes ─────────────────────────────────────────────────────
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: abc-nginx-config
+            items:
+              - key: nginx.conf
+                path: nginx.conf
+      # ── Pod Scheduling ──────────────────────────────────────────────
+      # Spread pods across different nodes for HA
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: abc-technologies

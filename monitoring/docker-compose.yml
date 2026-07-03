@@ -1,0 +1,109 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# monitoring/docker-compose.yml
+# ABC Technologies — Full Monitoring Stack
+#   • Graphite + StatsD  — Time-series metrics collection
+#   • Grafana            — Visualization & dashboards
+#   • Nagios             — Host/service availability monitoring
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: '3.8'
+
+services:
+
+  # ── Graphite + StatsD ──────────────────────────────────────────────────────
+  # Receives metrics via Carbon (TCP 2003) or StatsD (UDP 8125)
+  # Web UI available at http://localhost:8081
+  graphite:
+    image: graphiteapp/graphite-statsd:latest
+    container_name: graphite
+    hostname: graphite
+    restart: unless-stopped
+    ports:
+      - "8081:80"         # Graphite Web UI
+      - "2003:2003"       # Carbon plaintext protocol
+      - "2004:2004"       # Carbon pickle protocol
+      - "8125:8125/udp"   # StatsD UDP listener
+      - "8126:8126"       # StatsD management interface
+    volumes:
+      - graphite_storage:/opt/graphite/storage
+      - graphite_conf:/opt/graphite/conf
+    environment:
+      - GRAPHITE_TIME_ZONE=Asia/Kolkata
+    networks:
+      - monitoring
+
+  # ── Grafana ────────────────────────────────────────────────────────────────
+  # Dashboard & visualization
+  # Web UI available at http://localhost:3000 (admin / admin)
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: grafana
+    hostname: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/abc-dashboard.json
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+    networks:
+      - monitoring
+    depends_on:
+      - graphite
+
+  # ── Nagios ─────────────────────────────────────────────────────────────────
+  # Host & service monitoring (HTTP checks, ping checks)
+  # Web UI available at http://localhost:8080/nagios (nagiosadmin / nagios)
+  nagios:
+    image: jasonrivers/nagios:latest
+    container_name: nagios
+    hostname: nagios
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - NAGIOSADMIN_PASSWORD=nagios
+      - NAGIOSADMIN_USER=nagiosadmin
+    volumes:
+      - ./nagios/hosts.cfg:/opt/nagios/etc/objects/hosts.cfg:ro
+      - nagios_data:/opt/nagios/var
+    networks:
+      - monitoring
+
+  # ── Nginx Metrics Exporter (optional) ─────────────────────────────────────
+  # Scrapes /nginx_status and pushes to Graphite
+  # Uses a lightweight StatsD shipper — you can replace with nginx-prometheus-exporter
+  nginx-exporter:
+    image: nginx/nginx-prometheus-exporter:latest
+    container_name: nginx-exporter
+    restart: unless-stopped
+    command:
+      - '-nginx.scrape-uri=http://host.docker.internal:8080/nginx_status'
+    ports:
+      - "9113:9113"    # Prometheus metrics endpoint
+    networks:
+      - monitoring
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+# ── Networks ──────────────────────────────────────────────────────────────────
+networks:
+  monitoring:
+    driver: bridge
+    name: abc-monitoring
+
+# ── Named Volumes ─────────────────────────────────────────────────────────────
+volumes:
+  graphite_storage:
+    name: abc_graphite_storage
+  graphite_conf:
+    name: abc_graphite_conf
+  grafana_data:
+    name: abc_grafana_data
+  nagios_data:
+    name: abc_nagios_data

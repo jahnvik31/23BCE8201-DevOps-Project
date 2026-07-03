@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Careers at ABC Technologies — Join our engineering team and help build the future of cloud infrastructure and DevOps automation."/>
+  <title>Careers | ABC Technologies</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface":"#fbf9f8","surface-dim":"#dcd9d9","tertiary-container":"#fff0ef",
+            "on-surface":"#1b1c1c","surface-variant":"#e4e2e1","on-tertiary-fixed":"#2f1314",
+            "on-background":"#1b1c1c","on-primary-container":"#6f705c",
+            "surface-container-lowest":"#ffffff","inverse-on-surface":"#f3f0f0",
+            "outline-variant":"#c8c7bc","on-secondary-fixed":"#082014",
+            "secondary-fixed-dim":"#b2cdbb","on-tertiary":"#ffffff",
+            "on-primary-fixed-variant":"#474836","tertiary-fixed-dim":"#ecbbba",
+            "primary-fixed":"#e4e4cc","on-error-container":"#93000a",
+            "on-primary":"#ffffff","primary-fixed-dim":"#c8c8b0",
+            "secondary":"#4c6455","on-surface-variant":"#47473f","primary":"#5e604d",
+            "secondary-container":"#cbe6d4","on-secondary-container":"#506859",
+            "inverse-primary":"#c8c8b0","on-secondary-fixed-variant":"#344c3e",
+            "tertiary-fixed":"#ffdad9","on-secondary":"#ffffff","inverse-surface":"#303030",
+            "surface-container-low":"#f6f3f2","surface-bright":"#fbf9f8",
+            "surface-container-highest":"#e4e2e1","surface-container":"#f0eded",
+            "error-container":"#ffdad6","on-tertiary-container":"#8d6465",
+            "secondary-fixed":"#cee9d6","primary-container":"#f5f5dc",
+            "on-primary-fixed":"#1b1d0e","background":"#fbf9f8","outline":"#78776e",
+            "on-error":"#ffffff","surface-container-high":"#eae7e7",
+            "surface-tint":"#5e604d","error":"#ba1a1a","tertiary":"#7b5455",
+            "on-tertiary-fixed-variant":"#603d3e"
+          },
+          borderRadius: { "DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px" },
+          spacing: {
+            "container-padding-mobile":"20px","base":"8px","gutter":"24px",
+            "section-gap":"64px","container-padding-desktop":"40px"
+          },
+          fontFamily: {
+            "headline-md":["Inter"],"headline-xl-mobile":["Inter"],"label-md":["Inter"],
+            "body-md":["Inter"],"body-sm":["Inter"],"headline-xl":["Inter"],
+            "headline-lg":["Inter"],"body-lg":["Inter"]
+          },
+          fontSize: {
+            "headline-md":["24px",{"lineHeight":"32px","fontWeight":"500"}],
+            "headline-xl-mobile":["30px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],
+            "label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"600"}],
+            "body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],
+            "body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],
+            "headline-xl":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"600"}],
+            "headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"600"}],
+            "body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col pt-20">
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 transition-all duration-300 border-b border-outline-variant">
+  <div class="flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop h-20 w-full max-w-7xl mx-auto">
+    <a href="index.html" class="font-headline-md text-headline-md font-bold text-secondary flex items-center gap-2">
+      <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+      ABC Technologies
+    </a>
+    <nav class="hidden md:flex gap-6 items-center">
+      <a href="index.html" class="nav-inactive">Home</a>
+      <a href="about.html" class="nav-inactive">About Us</a>
+      <a href="services.html" class="nav-inactive">Services</a>
+      <a href="careers.html" class="nav-active">Careers</a>
+      <a href="contact.html" class="nav-inactive">Contact Us</a>
+      <a href="gallery.html" class="nav-inactive">Gallery</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button class="text-on-surface-variant hover:text-secondary transition-colors hidden md:block" aria-label="Search">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="contact.html" class="bg-secondary text-on-secondary px-6 py-2 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider">
+        Get Started
+      </a>
+      <button id="mobile-menu-btn" class="md:hidden text-secondary" aria-label="Menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-outline-variant px-container-padding-mobile py-4 flex flex-col gap-3">
+    <a href="index.html" class="text-on-surface-variant hover:text-secondary transition-colors py-2 border-b border-outline-variant/30">Home</a>
+    <a href="about.html" class="text-on-surface-variant hover:text-secondary transition-colors py-2 border-b border-outline-variant/30">About Us</a>
+    <a href="services.html" class="text-on-surface-variant hover:text-secondary transition-colors py-2 border-b border-outline-variant/30">Services</a>
+    <a href="careers.html" class="text-secondary font-semibold py-2 border-b border-outline-variant/30">Careers</a>
+    <a href="contact.html" class="text-on-surface-variant hover:text-secondary transition-colors py-2 border-b border-outline-variant/30">Contact Us</a>
+    <a href="gallery.html" class="text-on-surface-variant hover:text-secondary transition-colors py-2">Gallery</a>
+  </div>
+</header>
+
+<main class="flex-grow">
+
+  <!-- ════════════════════════════ HERO ════════════════════════════════ -->
+  <section class="relative min-h-[560px] flex items-center px-container-padding-mobile md:px-container-padding-desktop overflow-hidden bg-primary-container py-24">
+    <div class="absolute inset-0 z-0">
+      <div class="bg-cover bg-center w-full h-full opacity-8"
+           style="background-image: url('https://picsum.photos/seed/office/1400/600'); filter: grayscale(30%);"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-primary-container via-primary-container/90 to-primary-container/60"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-7xl w-full">
+      <div class="max-w-2xl">
+        <span class="badge mb-6 animate-fade-in-up">We're Hiring</span>
+        <h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-background mb-6 animate-fade-in-up delay-100">
+          Build the Future<br/><span class="text-secondary">With Us.</span>
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8 animate-fade-in-up delay-200">
+          We're a team of engineers, operators, and problem-solvers passionate about making infrastructure invisible. If you thrive at the intersection of development and operations, you belong here.
+        </p>
+        <div class="flex flex-wrap gap-4 animate-fade-in-up delay-300">
+          <a href="#open-roles" class="bg-secondary text-on-secondary px-6 py-3 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider flex items-center gap-2">
+            View Open Roles <span class="material-symbols-outlined text-base">work</span>
+          </a>
+          <a href="about.html" class="border border-secondary text-secondary px-6 py-3 rounded font-label-md text-label-md hover:bg-secondary hover:text-on-secondary transition-colors uppercase tracking-wider">
+            About Our Team
+          </a>
+        </div>
+        <!-- Quick stats -->
+        <div class="flex flex-wrap gap-8 mt-10 animate-fade-in-up delay-400">
+          <div>
+            <p class="text-2xl font-bold text-secondary">120+</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Team Members</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-secondary">15+</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Countries</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-secondary">100%</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Remote Friendly</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-secondary">8</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Open Roles</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ WHY JOIN US ════════════════════════════════ -->
+  <section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop bg-surface">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center mb-14">
+        <span class="badge mb-3">Life at ABC Tech</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Why Engineers Choose Us</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">We invest heavily in our people because exceptional people build exceptional systems.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <div class="surface-card p-6 rounded-xl reveal">
+          <span class="material-symbols-outlined text-secondary text-4xl mb-4 block">psychology</span>
+          <h3 class="font-body-lg font-bold text-on-background mb-2">Deep Technical Work</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Solve real, large-scale infrastructure challenges with the latest tooling and complete technical autonomy.</p>
+        </div>
+        <div class="surface-card p-6 rounded-xl reveal">
+          <span class="material-symbols-outlined text-secondary text-4xl mb-4 block">school</span>
+          <h3 class="font-body-lg font-bold text-on-background mb-2">L&D Budget</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">$3,000/year learning allowance for certifications (CKA, AWS, GCP), courses, and conferences.</p>
+        </div>
+        <div class="surface-card p-6 rounded-xl reveal">
+          <span class="material-symbols-outlined text-secondary text-4xl mb-4 block">home_work</span>
+          <h3 class="font-body-lg font-bold text-on-background mb-2">Remote-First</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Work from anywhere in the world. We provide a $1,500 home office setup stipend and co-working allowances.</p>
+        </div>
+        <div class="surface-card p-6 rounded-xl reveal">
+          <span class="material-symbols-outlined text-secondary text-4xl mb-4 block">favorite</span>
+          <h3 class="font-body-lg font-bold text-on-background mb-2">Comprehensive Benefits</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Full health, dental & vision coverage. Unlimited PTO policy, flexible hours, and equity packages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ OPEN ROLES ══════════════════════════════ -->
+  <section id="open-roles" class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop bg-surface-container-low border-y border-outline-variant/30">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <div>
+          <span class="badge mb-3">Opportunities</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Open Positions</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">All roles are full-time unless marked otherwise. Remote unless marked (Hybrid).</p>
+        </div>
+        <a href="contact.html" class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-1 uppercase tracking-wider whitespace-nowrap">
+          Don't see a fit? Reach out <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+      <!-- Role cards -->
+      <div class="flex flex-col gap-4">
+        <!-- Role 1 -->
+        <div class="job-card reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="badge" style="background:#cbe6d4; border-color:#b2cdbb; color:#4c6455;">Engineering</span>
+                <span class="badge">Remote</span>
+                <span class="badge">Full-time</span>
+              </div>
+              <h3 class="font-headline-md text-on-background mb-1" style="font-size:20px;">Senior DevOps Engineer</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">5+ years DevOps experience. Expert in Kubernetes, Terraform, and CI/CD pipeline design. Drive infrastructure automation across multi-cloud environments.</p>
+            </div>
+            <a href="contact.html" class="whitespace-nowrap bg-secondary text-on-secondary px-5 py-2.5 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider self-start md:self-center flex items-center gap-1">
+              Apply <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <!-- Role 2 -->
+        <div class="job-card reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="badge" style="background:#cbe6d4; border-color:#b2cdbb; color:#4c6455;">Engineering</span>
+                <span class="badge">Remote</span>
+                <span class="badge">Full-time</span>
+              </div>
+              <h3 class="font-headline-md text-on-background mb-1" style="font-size:20px;">Site Reliability Engineer (SRE)</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">3+ years SRE experience. Own reliability of production systems, define SLOs/SLIs, and lead incident response. Strong Python/Go required.</p>
+            </div>
+            <a href="contact.html" class="whitespace-nowrap bg-secondary text-on-secondary px-5 py-2.5 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider self-start md:self-center flex items-center gap-1">
+              Apply <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <!-- Role 3 -->
+        <div class="job-card reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="badge" style="background:#fff0ef; border-color:#ecbbba; color:#7b5455;">Security</span>
+                <span class="badge">Hybrid</span>
+                <span class="badge">Full-time</span>
+              </div>
+              <h3 class="font-headline-md text-on-background mb-1" style="font-size:20px;">Cloud Security Engineer</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">4+ years cloud security. Design and implement zero-trust network architecture, secrets management (Vault), and security automation (SAST/DAST).</p>
+            </div>
+            <a href="contact.html" class="whitespace-nowrap bg-secondary text-on-secondary px-5 py-2.5 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider self-start md:self-center flex items-center gap-1">
+              Apply <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <!-- Role 4 -->
+        <div class="job-card reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="badge" style="background:#cbe6d4; border-color:#b2cdbb; color:#4c6455;">Platform</span>
+                <span class="badge">Remote</span>
+                <span class="badge">Full-time</span>
+              </div>
+              <h3 class="font-headline-md text-on-background mb-1" style="font-size:20px;">Platform Engineer</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Build internal developer platforms and tooling. Deep Kubernetes knowledge. Experience with Backstage, ArgoCD, and GitOps workflows strongly preferred.</p>
+            </div>
+            <a href="contact.html" class="whitespace-nowrap bg-secondary text-on-secondary px-5 py-2.5 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider self-start md:self-center flex items-center gap-1">
+              Apply <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <!-- Role 5 -->
+        <div class="job-card reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="badge" style="background:#cbe6d4; border-color:#b2cdbb; color:#4c6455;">Observability</span>
+                <span class="badge">Remote</span>
+                <span class="badge">Full-time</span>
+              </div>
+              <h3 class="font-headline-md text-on-background mb-1" style="font-size:20px;">Observability Engineer</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Design and maintain monitoring stacks (Prometheus, Grafana, Graphite, Nagios). Build alerting pipelines and train client teams on observability best practices.</p>
+            </div>
+            <a href="contact.html" class="whitespace-nowrap bg-secondary text-on-secondary px-5 py-2.5 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider self-start md:self-center flex items-center gap-1">
+              Apply <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <!-- Role 6 -->
+        <div class="job-card reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="badge">Product</span>
+                <span class="badge">Hybrid</span>
+                <span class="badge">Full-time</span>
+              </div>
+              <h3 class="font-headline-md text-on-background mb-1" style="font-size:20px;">Technical Product Manager</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Own roadmap for our cloud orchestration platform. Previous engineering background required. Translate complex technical requirements into actionable product strategy.</p>
+            </div>
+            <a href="contact.html" class="whitespace-nowrap bg-secondary text-on-secondary px-5 py-2.5 rounded font-label-md text-label-md hover:bg-secondary/90 transition-colors uppercase tracking-wider self-start md:self-center flex items-center gap-1">
+              Apply <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ CULTURE SECTION ══════════════════════════ -->
+  <section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop bg-surface">
+    <div class="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+        <span class="badge mb-4">Our Culture</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-background mb-6">A Culture Built on Trust &amp; Excellence</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">We believe the best work happens when engineers have autonomy, clear goals, and a team that has their back. No micromanagement — just expectations and support.</p>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+            <div>
+              <p class="font-body-md font-semibold text-on-background">Async-First Communication</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Meetings are opt-in. We default to async with thorough documentation so everyone can do their best work.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+            <div>
+              <p class="font-body-md font-semibold text-on-background">Blameless Post-Mortems</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">When things go wrong (and they do), we focus on systems, not individuals. Every incident is a learning opportunity.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+            <div>
+              <p class="font-body-md font-semibold text-on-background">Open Source Contributions</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">20% time for open-source work. We maintain several widely used tools and actively encourage public contributions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4 reveal">
+        <img src="https://picsum.photos/seed/teamwork/300/250" alt="Engineering team collaboration" class="rounded-xl object-cover w-full h-52"/>
+        <img src="https://picsum.photos/seed/office2/300/250" alt="Modern office space" class="rounded-xl object-cover w-full h-52 mt-6"/>
+        <img src="https://picsum.photos/seed/conference/300/250" alt="Team conference" class="rounded-xl object-cover w-full h-52"/>
+        <img src="https://picsum.photos/seed/desk/300/250" alt="Developer at work" class="rounded-xl object-cover w-full h-52 mt-6"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ CTA ═════════════════════════════════════ -->
+  <section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop bg-secondary">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="font-headline-lg text-headline-lg text-on-secondary mb-4 reveal">Don't See the Right Role?</h2>
+      <p class="font-body-lg text-body-lg mb-8 reveal" style="color:rgba(255,255,255,0.8);">We always want to hear from exceptional engineers. Send us your CV and we'll keep you in mind for future opportunities.</p>
+      <div class="flex flex-wrap justify-center gap-4 reveal">
+        <a href="contact.html" class="bg-white text-secondary px-8 py-3 rounded font-label-md text-label-md hover:bg-secondary-container transition-colors uppercase tracking-wider flex items-center gap-2">
+          Send Your CV <span class="material-symbols-outlined text-base">send</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="bg-surface-container border-t border-outline-variant w-full pt-20 pb-10">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-container-padding-mobile md:px-container-padding-desktop mx-auto max-w-7xl">
+    <div class="col-span-1">
+      <a href="index.html" class="font-headline-md text-headline-md font-bold text-secondary flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+        ABC Technologies
+      </a>
+      <p class="font-body-md text-body-md text-on-surface-variant mb-6 opacity-80">Architecting the future of technical operations.</p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant opacity-60">© 2024 ABC Technologies. All rights reserved.</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="font-label-md text-label-md text-on-background font-bold mb-2 uppercase tracking-wider">Legal</h4>
+      <a href="#" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity">Privacy Policy</a>
+      <a href="#" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity">Terms of Service</a>
+      <a href="#" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity">Cookie Policy</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="font-label-md text-label-md text-on-background font-bold mb-2 uppercase tracking-wider">Navigation</h4>
+      <a href="index.html" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity">Home</a>
+      <a href="about.html" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity">About Us</a>
+      <a href="services.html" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity">Services</a>
+      <a href="careers.html" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity">Careers</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="font-label-md text-label-md text-on-background font-bold mb-2 uppercase tracking-wider">Social</h4>
+      <a href="#" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity flex items-center gap-2"><span class="material-symbols-outlined text-sm">link</span> LinkedIn</a>
+      <a href="#" class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline decoration-secondary opacity-80 hover:opacity-100 transition-opacity flex items-center gap-2"><span class="material-symbols-outlined text-sm">code</span> GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top" aria-label="Scroll to top">
+  <span class="material-symbols-outlined" style="font-size:18px;">arrow_upward</span>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

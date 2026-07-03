@@ -1,0 +1,17 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# monitoring/grafana/provisioning/dashboards/dashboards.yaml
+# Grafana dashboard provisioning — loads abc-dashboard.json automatically
+# ─────────────────────────────────────────────────────────────────────────────
+
+apiVersion: 1
+
+providers:
+  - name: ABC Technologies Dashboards
+    orgId: 1
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
