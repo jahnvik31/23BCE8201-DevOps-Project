@@ -184,11 +184,15 @@ pipeline {
                     echo "Waiting for container to be ready..."
                     sleep 8
 
+                    # Get container IP since localhost inside Jenkins container is Jenkins itself
+                    CONTAINER_IP=\$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' ${CONTAINER_NAME})
+                    echo "Container IP: \$CONTAINER_IP"
+
                     echo ""
                     echo "=== HTTP Status Checks ==="
                     PASS=0
                     for PAGE in index.html about.html services.html careers.html contact.html gallery.html; do
-                        STATUS=\$(curl -s -o /dev/null -w "%{http_code}" http://localhost:${APP_PORT}/\$PAGE)
+                        STATUS=\$(curl -s -o /dev/null -w "%{http_code}" http://\$CONTAINER_IP:80/\$PAGE)
                         if [ "\$STATUS" = "200" ]; then
                             echo "✓ /\$PAGE — HTTP \$STATUS"
                         else
@@ -199,12 +203,12 @@ pipeline {
 
                     echo ""
                     echo "=== Health Endpoint Check ==="
-                    HEALTH=\$(curl -s http://localhost:${APP_PORT}/health)
+                    HEALTH=\$(curl -s http://\$CONTAINER_IP:80/health)
                     echo "Response: \$HEALTH"
 
                     echo ""
                     echo "=== Nginx Status Check ==="
-                    NGINX_STATUS=\$(curl -s http://localhost:${APP_PORT}/nginx_status 2>/dev/null || echo "nginx_status not accessible from external (expected)")
+                    NGINX_STATUS=\$(curl -s http://\$CONTAINER_IP:80/nginx_status 2>/dev/null || echo "nginx_status not accessible from external (expected)")
                     echo "\$NGINX_STATUS"
 
                     if [ \$PASS -eq 0 ]; then
@@ -253,7 +257,6 @@ pipeline {
             echo "╔══════════════════════════════════════════════════════╗"
             echo "║  ✗ PIPELINE FAILED — Check console output            ║"
             echo "╚══════════════════════════════════════════════════════╝"
-            sh "docker stop ${CONTAINER_NAME} || true"
         }
         always {
             echo "=== Cleaning Up Dangling Docker Images ==="
